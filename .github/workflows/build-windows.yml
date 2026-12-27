@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -27,3 +29,9 @@ jobs:
         with:
           name: nurul-ilm-windows
           path: NurulIlm-Windows.zip
+      - name: Publish Windows app to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: নূরুল ইলম — সর্বশেষ APK
+          files: NurulIlm-Windows.zip
