@@ -1,0 +1,29 @@
+name: Build Windows App
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and build web app
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+      - name: Package with Electron
+        run: |
+          npm install --legacy-peer-deps -D electron @electron/packager
+          npx electron-packager . "NurulIlm" --platform=win32 --arch=x64 --out=release --overwrite --ignore="^/(src|public|android|release|\.github)" --ignore="node_modules/(?!electron)"
+      - name: Zip Windows app
+        shell: pwsh
+        run: Compress-Archive -Path release/NurulIlm-win32-x64/* -DestinationPath NurulIlm-Windows.zip
+      - name: Upload Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: nurul-ilm-windows
+          path: NurulIlm-Windows.zip
