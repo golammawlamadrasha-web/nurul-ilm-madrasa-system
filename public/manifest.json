@@ -1,0 +1,11 @@
+{
+  "name": "নূরুল ইলম — কওমি মাদ্রাসা ম্যানেজমেন্ট সিস্টেম",
+  "short_name": "নূরুল ইলম",
+  "description": "বাংলা-ফার্স্ট কওমি মাদ্রাসা ও এতিমখানা ম্যানেজমেন্ট সিস্টেম",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#064E3B",
+  "theme_color": "#064E3B",
+  "orientation": "portrait-primary",
+  "icons": []
+}
